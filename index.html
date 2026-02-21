@@ -1,0 +1,2756 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Abdali Fès – Zellige Marocain Artisanal. Découvrez l'art authentique du zellige traditionnel de Fès, fait main avec passion et savoir-faire ancestral.">
+    <meta name="keywords" content="zellige, zellige marocain, zellige Fès, artisanat marocain, mosaïque marocaine, carrelage traditionnel, zellige fait main">
+    <meta name="author" content="Abdali Fès">
+    <meta property="og:title" content="Abdali Fès – Zellige Marocain Artisanal">
+    <meta property="og:description" content="L'art du zellige marocain authentique de Fès. Savoir-faire ancestral, qualité premium.">
+    <meta property="og:image" content="https://i.postimg.cc/Xv2BTXDL/A-stunning-interior-photograph-of-a-traditional-Mo-1771673420358.png">
+    <meta property="og:type" content="website">
+    <title>Abdali Fès – Zellige Marocain Artisanal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Raleway:wght@300;400;500;600;700&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        /* ═══════════════════════════════════════
+           CSS RESET & VARIABLES
+           ═══════════════════════════════════════ */
+        :root {
+            --bleu-fes: #1a5276;
+            --bleu-fes-light: #2980b9;
+            --bleu-fes-dark: #0e2f44;
+            --vert-emeraude: #0e6655;
+            --vert-emeraude-light: #148f77;
+            --blanc: #ffffff;
+            --blanc-casse: #faf8f5;
+            --terre-cuite: #c0612b;
+            --terre-cuite-light: #d4804a;
+            --or: #c5a355;
+            --or-light: #d4b96a;
+            --noir: #1a1a1a;
+            --gris-fonce: #333333;
+            --gris: #666666;
+            --gris-clair: #e8e4df;
+            --font-heading: 'Playfair Display', Georgia, serif;
+            --font-body: 'Raleway', 'Segoe UI', sans-serif;
+            --font-arabic: 'Amiri', serif;
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 20px rgba(0,0,0,0.12);
+            --shadow-lg: 0 8px 40px rgba(0,0,0,0.16);
+            --shadow-xl: 0 16px 60px rgba(0,0,0,0.2);
+            --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --transition-slow: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--gris-fonce);
+            background-color: var(--blanc-casse);
+            line-height: 1.7;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* ═══════════════════════════════════════
+           SCROLLBAR CUSTOM
+           ═══════════════════════════════════════ */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--blanc-casse);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--bleu-fes);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--bleu-fes-dark);
+        }
+
+        /* ═══════════════════════════════════════
+           LOADING SCREEN
+           ═══════════════════════════════════════ */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bleu-fes-dark);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 99999;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        .loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-pattern {
+            width: 80px;
+            height: 80px;
+            position: relative;
+            animation: loaderRotate 3s linear infinite;
+        }
+
+        .loader-pattern::before,
+        .loader-pattern::after {
+            content: '';
+            position: absolute;
+            border: 3px solid transparent;
+            border-radius: 50%;
+        }
+
+        .loader-pattern::before {
+            top: 0; left: 0; right: 0; bottom: 0;
+            border-top-color: var(--or);
+            border-bottom-color: var(--or);
+            animation: loaderSpin 1.5s linear infinite;
+        }
+
+        .loader-pattern::after {
+            top: 10px; left: 10px; right: 10px; bottom: 10px;
+            border-left-color: var(--terre-cuite);
+            border-right-color: var(--terre-cuite);
+            animation: loaderSpin 1s linear infinite reverse;
+        }
+
+        .loader-text {
+            margin-top: 24px;
+            font-family: var(--font-heading);
+            color: var(--or);
+            font-size: 1.2rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        @keyframes loaderRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes loaderSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* ═══════════════════════════════════════
+           NAVIGATION
+           ═══════════════════════════════════════ */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 0;
+            transition: var(--transition);
+            background: transparent;
+        }
+
+        .navbar.scrolled {
+            background: rgba(14, 47, 68, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 12px 0;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .nav-logo-main {
+            font-family: var(--font-heading);
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--blanc);
+            text-decoration: none;
+            letter-spacing: 1px;
+            line-height: 1.2;
+        }
+
+        .nav-logo-sub {
+            font-family: var(--font-body);
+            font-size: 0.65rem;
+            color: var(--or);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-family: var(--font-body);
+            color: var(--blanc);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 8px 16px;
+            border-radius: 4px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            left: 16px;
+            right: 16px;
+            height: 1.5px;
+            background: var(--or);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+            transform-origin: right;
+        }
+
+        .nav-links a:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        .nav-links a:hover {
+            color: var(--or);
+        }
+
+        .nav-cta {
+            background: linear-gradient(135deg, var(--terre-cuite), var(--terre-cuite-light)) !important;
+            color: var(--blanc) !important;
+            padding: 10px 24px !important;
+            border-radius: 30px !important;
+            font-weight: 600 !important;
+            letter-spacing: 1px !important;
+            box-shadow: 0 4px 15px rgba(192, 97, 43, 0.4);
+            transition: var(--transition) !important;
+        }
+
+        .nav-cta::after {
+            display: none !important;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(192, 97, 43, 0.5) !important;
+            background: linear-gradient(135deg, var(--terre-cuite-light), var(--terre-cuite)) !important;
+        }
+
+        /* Hamburger Menu */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 6px;
+            z-index: 1001;
+            padding: 8px;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 28px;
+            height: 2px;
+            background: var(--blanc);
+            transition: var(--transition);
+            border-radius: 2px;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(14, 47, 68, 0.98);
+            backdrop-filter: blur(20px);
+            z-index: 999;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition-slow);
+        }
+
+        .mobile-menu.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mobile-menu a {
+            font-family: var(--font-heading);
+            color: var(--blanc);
+            text-decoration: none;
+            font-size: 1.8rem;
+            font-weight: 500;
+            padding: 16px 40px;
+            transition: var(--transition);
+            letter-spacing: 2px;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .mobile-menu.active a {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .mobile-menu a:nth-child(1) { transition-delay: 0.1s; }
+        .mobile-menu a:nth-child(2) { transition-delay: 0.15s; }
+        .mobile-menu a:nth-child(3) { transition-delay: 0.2s; }
+        .mobile-menu a:nth-child(4) { transition-delay: 0.25s; }
+        .mobile-menu a:nth-child(5) { transition-delay: 0.3s; }
+        .mobile-menu a:nth-child(6) { transition-delay: 0.35s; }
+
+        .mobile-menu a:hover {
+            color: var(--or);
+        }
+
+        /* ═══════════════════════════════════════
+           HERO SECTION
+           ═══════════════════════════════════════ */
+        .hero {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            min-height: 700px;
+            background-image: url('https://i.postimg.cc/Xv2BTXDL/A-stunning-interior-photograph-of-a-traditional-Mo-1771673420358.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                180deg,
+                rgba(14, 47, 68, 0.5) 0%,
+                rgba(14, 47, 68, 0.35) 40%,
+                rgba(14, 47, 68, 0.4) 70%,
+                rgba(14, 47, 68, 0.7) 100%
+            );
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 900px;
+            padding: 0 40px;
+        }
+
+        .hero-ornament {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 24px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: heroFadeUp 1s ease 0.3s forwards;
+        }
+
+        .hero-ornament-line {
+            width: 60px;
+            height: 1px;
+            background: var(--or);
+        }
+
+        .hero-ornament-diamond {
+            width: 8px;
+            height: 8px;
+            background: var(--or);
+            transform: rotate(45deg);
+        }
+
+        .hero-subtitle-top {
+            font-family: var(--font-body);
+            color: var(--or);
+            font-size: 0.9rem;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            font-weight: 500;
+            margin-bottom: 20px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: heroFadeUp 1s ease 0.5s forwards;
+        }
+
+        .hero h1 {
+            font-family: var(--font-heading);
+            font-size: clamp(2.2rem, 5vw, 4rem);
+            font-weight: 700;
+            color: var(--blanc);
+            line-height: 1.2;
+            margin-bottom: 12px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: heroFadeUp 1s ease 0.7s forwards;
+        }
+
+        .hero-arabic {
+            font-family: var(--font-arabic);
+            font-size: 1.4rem;
+            color: var(--or-light);
+            margin-bottom: 24px;
+            direction: rtl;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: heroFadeUp 1s ease 0.8s forwards;
+        }
+
+        .hero p {
+            font-family: var(--font-body);
+            font-size: 1.1rem;
+            color: rgba(255,255,255,0.9);
+            max-width: 650px;
+            margin: 0 auto 40px;
+            font-weight: 300;
+            line-height: 1.8;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: heroFadeUp 1s ease 0.9s forwards;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: heroFadeUp 1s ease 1.1s forwards;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, var(--terre-cuite), var(--terre-cuite-light));
+            color: var(--blanc);
+            padding: 16px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: var(--transition);
+            box-shadow: 0 4px 20px rgba(192, 97, 43, 0.4);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 35px rgba(192, 97, 43, 0.5);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: transparent;
+            color: var(--blanc);
+            padding: 16px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: var(--transition);
+            border: 2px solid rgba(255,255,255,0.5);
+            cursor: pointer;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: var(--or);
+            color: var(--or);
+            transform: translateY(-3px);
+        }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: rgba(255,255,255,0.6);
+            font-size: 0.7rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            animation: heroScrollBounce 2s ease infinite;
+        }
+
+        .hero-scroll-line {
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.6), transparent);
+        }
+
+        @keyframes heroFadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes heroScrollBounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        /* ═══════════════════════════════════════
+           SECTIONS COMMON
+           ═══════════════════════════════════════ */
+        .section {
+            padding: 100px 40px;
+        }
+
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .section-tag {
+            font-family: var(--font-body);
+            color: var(--terre-cuite);
+            font-size: 0.8rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            color: var(--bleu-fes-dark);
+            margin-bottom: 16px;
+            line-height: 1.3;
+        }
+
+        .section-title-ar {
+            font-family: var(--font-arabic);
+            font-size: 1.2rem;
+            color: var(--or);
+            direction: rtl;
+            margin-bottom: 20px;
+        }
+
+        .section-ornament {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .section-ornament-line {
+            width: 50px;
+            height: 1px;
+            background: var(--or);
+        }
+
+        .section-ornament-diamond {
+            width: 6px;
+            height: 6px;
+            background: var(--or);
+            transform: rotate(45deg);
+        }
+
+        .section-desc {
+            font-size: 1.05rem;
+            color: var(--gris);
+            max-width: 650px;
+            margin: 0 auto;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        /* Reveal animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal-left.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal-right.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* ═══════════════════════════════════════
+           ABOUT SECTION
+           ═══════════════════════════════════════ */
+        .about {
+            background: var(--blanc);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(197, 163, 85, 0.05) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-image-wrapper {
+            position: relative;
+        }
+
+        .about-image-main {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: var(--shadow-lg);
+            transition: var(--transition);
+        }
+
+        .about-image-wrapper::before {
+            content: '';
+            position: absolute;
+            top: -16px;
+            left: -16px;
+            right: 16px;
+            bottom: 16px;
+            border: 2px solid var(--or);
+            border-radius: 8px;
+            z-index: -1;
+        }
+
+        .about-image-wrapper::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            width: 120px;
+            height: 120px;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c5a355' fill-opacity='0.15'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
+            z-index: -1;
+        }
+
+        .about-content h3 {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            color: var(--bleu-fes-dark);
+            margin-bottom: 24px;
+            line-height: 1.3;
+        }
+
+        .about-content p {
+            font-size: 1rem;
+            color: var(--gris);
+            margin-bottom: 20px;
+            line-height: 1.9;
+            font-weight: 300;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-top: 36px;
+        }
+
+        .about-feature {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+        }
+
+        .about-feature-icon {
+            width: 48px;
+            height: 48px;
+            min-width: 48px;
+            background: linear-gradient(135deg, var(--bleu-fes), var(--bleu-fes-light));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--blanc);
+            font-size: 1.2rem;
+        }
+
+        .about-feature h4 {
+            font-family: var(--font-heading);
+            font-size: 0.95rem;
+            color: var(--bleu-fes-dark);
+            margin-bottom: 4px;
+            font-weight: 600;
+        }
+
+        .about-feature p {
+            font-size: 0.85rem;
+            color: var(--gris);
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        .about-badge {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: linear-gradient(135deg, var(--bleu-fes-dark), var(--bleu-fes));
+            color: var(--blanc);
+            padding: 16px 24px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+        }
+
+        .about-badge-number {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--or);
+            line-height: 1;
+        }
+
+        .about-badge-text {
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: 4px;
+        }
+
+        /* ═══════════════════════════════════════
+           GALLERY SECTION
+           ═══════════════════════════════════════ */
+        .gallery {
+            background: var(--blanc-casse);
+            position: relative;
+        }
+
+        .gallery-filter {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .gallery-filter-btn {
+            padding: 10px 28px;
+            border: 1px solid var(--gris-clair);
+            border-radius: 30px;
+            background: transparent;
+            color: var(--gris);
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .gallery-filter-btn:hover,
+        .gallery-filter-btn.active {
+            background: var(--bleu-fes);
+            color: var(--blanc);
+            border-color: var(--bleu-fes);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            aspect-ratio: 1;
+            background: var(--gris-clair);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .gallery-item-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                180deg,
+                transparent 40%,
+                rgba(14, 47, 68, 0.8) 100%
+            );
+            opacity: 0;
+            transition: var(--transition);
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .gallery-item-overlay span {
+            color: var(--blanc);
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 500;
+            transform: translateY(20px);
+            transition: var(--transition);
+        }
+
+        .gallery-item-zoom {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.5);
+            width: 50px;
+            height: 50px;
+            background: rgba(197, 163, 85, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--blanc);
+            font-size: 1.2rem;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item:hover .gallery-item-overlay {
+            opacity: 1;
+        }
+
+        .gallery-item:hover .gallery-item-overlay span {
+            transform: translateY(0);
+        }
+
+        .gallery-item:hover .gallery-item-zoom {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .gallery-load-more {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .btn-load-more {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: transparent;
+            color: var(--bleu-fes);
+            padding: 14px 36px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: var(--transition);
+            border: 2px solid var(--bleu-fes);
+            cursor: pointer;
+        }
+
+        .btn-load-more:hover {
+            background: var(--bleu-fes);
+            color: var(--blanc);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(26, 82, 118, 0.3);
+        }
+
+        /* ═══════════════════════════════════════
+           LIGHTBOX
+           ═══════════════════════════════════════ */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .lightbox.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .lightbox-content {
+            position: relative;
+            max-width: 90vw;
+            max-height: 90vh;
+        }
+
+        .lightbox-content img {
+            max-width: 90vw;
+            max-height: 85vh;
+            object-fit: contain;
+            border-radius: 4px;
+            box-shadow: 0 0 60px rgba(0,0,0,0.5);
+        }
+
+        .lightbox-close {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 50%;
+            color: var(--blanc);
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+        }
+
+        .lightbox-close:hover {
+            background: rgba(255,255,255,0.2);
+            transform: rotate(90deg);
+        }
+
+        .lightbox-nav {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 50%;
+            color: var(--blanc);
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+        }
+
+        .lightbox-nav:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .lightbox-prev {
+            left: 24px;
+        }
+
+        .lightbox-next {
+            right: 24px;
+        }
+
+        .lightbox-counter {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255,255,255,0.7);
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+        }
+
+        /* ═══════════════════════════════════════
+           SERVICES SECTION
+           ═══════════════════════════════════════ */
+        .services {
+            background: var(--blanc);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .services::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c5a355' fill-opacity='0.03'%3E%3Cpath d='M50 50c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10c0 5.523-4.477 10-10 10s-10-4.477-10-10 4.477-10 10-10zM10 10c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10c0 5.523-4.477 10-10 10S0 25.523 0 20s4.477-10 10-10z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
+            opacity: 0.5;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .service-card {
+            background: var(--blanc-casse);
+            border-radius: 12px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid transparent;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--bleu-fes), var(--or), var(--terre-cuite));
+            transform: scaleX(0);
+            transition: var(--transition);
+            transform-origin: left;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(197, 163, 85, 0.2);
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--bleu-fes), var(--bleu-fes-light));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            color: var(--blanc);
+            font-size: 2rem;
+            transition: var(--transition);
+        }
+
+        .service-card:hover .service-icon {
+            transform: rotateY(180deg);
+            background: linear-gradient(135deg, var(--terre-cuite), var(--or));
+        }
+
+        .service-card h3 {
+            font-family: var(--font-heading);
+            font-size: 1.3rem;
+            color: var(--bleu-fes-dark);
+            margin-bottom: 14px;
+            font-weight: 600;
+        }
+
+        .service-card p {
+            font-size: 0.95rem;
+            color: var(--gris);
+            line-height: 1.7;
+            font-weight: 300;
+        }
+
+        .services-cta {
+            text-align: center;
+            margin-top: 60px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ═══════════════════════════════════════
+           TESTIMONIAL / PROCESS SECTION
+           ═══════════════════════════════════════ */
+        .process {
+            background: linear-gradient(135deg, var(--bleu-fes-dark) 0%, var(--bleu-fes) 100%);
+            color: var(--blanc);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .process::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.03'/%3E%3C/svg%3E");
+        }
+
+        .process .section-title {
+            color: var(--blanc);
+        }
+
+        .process .section-desc {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .process-step {
+            text-align: center;
+            padding: 30px 20px;
+            position: relative;
+        }
+
+        .process-number {
+            font-family: var(--font-heading);
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: rgba(197, 163, 85, 0.2);
+            line-height: 1;
+            margin-bottom: 16px;
+        }
+
+        .process-step-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 1.5rem;
+            border: 1px solid rgba(197, 163, 85, 0.3);
+        }
+
+        .process-step h4 {
+            font-family: var(--font-heading);
+            font-size: 1.15rem;
+            margin-bottom: 10px;
+            color: var(--or);
+        }
+
+        .process-step p {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.7);
+            line-height: 1.7;
+            font-weight: 300;
+        }
+
+        /* ═══════════════════════════════════════
+           CONTACT SECTION
+           ═══════════════════════════════════════ */
+        .contact {
+            background: var(--blanc-casse);
+            position: relative;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .contact-info h3 {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            color: var(--bleu-fes-dark);
+            margin-bottom: 20px;
+        }
+
+        .contact-info > p {
+            font-size: 1rem;
+            color: var(--gris);
+            margin-bottom: 36px;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .contact-item-icon {
+            width: 50px;
+            height: 50px;
+            min-width: 50px;
+            background: linear-gradient(135deg, var(--bleu-fes), var(--bleu-fes-light));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--blanc);
+            font-size: 1.1rem;
+        }
+
+        .contact-item-content h4 {
+            font-family: var(--font-heading);
+            font-size: 1rem;
+            color: var(--bleu-fes-dark);
+            margin-bottom: 4px;
+        }
+
+        .contact-item-content p,
+        .contact-item-content a {
+            font-size: 0.95rem;
+            color: var(--gris);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .contact-item-content a:hover {
+            color: var(--terre-cuite);
+        }
+
+        .contact-form-wrapper {
+            background: var(--blanc);
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .contact-form-wrapper h3 {
+            font-family: var(--font-heading);
+            font-size: 1.4rem;
+            color: var(--bleu-fes-dark);
+            margin-bottom: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--bleu-fes-dark);
+            margin-bottom: 6px;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid var(--gris-clair);
+            border-radius: 8px;
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            color: var(--gris-fonce);
+            background: var(--blanc-casse);
+            transition: var(--transition);
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--bleu-fes);
+            box-shadow: 0 0 0 3px rgba(26, 82, 118, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--terre-cuite), var(--terre-cuite-light));
+            color: var(--blanc);
+            border: none;
+            border-radius: 8px;
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(192, 97, 43, 0.4);
+        }
+
+        /* ═══════════════════════════════════════
+           FOOTER
+           ═══════════════════════════════════════ */
+        .footer {
+            background: var(--bleu-fes-dark);
+            color: var(--blanc);
+            padding: 70px 40px 30px;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-brand h3 {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            margin-bottom: 6px;
+        }
+
+        .footer-brand .footer-brand-sub {
+            font-size: 0.7rem;
+            color: var(--or);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .footer-brand p {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.6);
+            line-height: 1.7;
+            font-weight: 300;
+        }
+
+        .footer h4 {
+            font-family: var(--font-heading);
+            font-size: 1rem;
+            margin-bottom: 20px;
+            color: var(--or);
+            font-weight: 600;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            font-weight: 300;
+        }
+
+        .footer-links a:hover {
+            color: var(--or);
+            padding-left: 6px;
+        }
+
+        .footer-contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            color: rgba(255,255,255,0.6);
+            font-size: 0.9rem;
+        }
+
+        .footer-contact-item a {
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-contact-item a:hover {
+            color: var(--or);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .footer-bottom p {
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.4);
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 12px;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .footer-social a:hover {
+            background: var(--or);
+            border-color: var(--or);
+            color: var(--blanc);
+            transform: translateY(-3px);
+        }
+
+        /* ═══════════════════════════════════════
+           WHATSAPP FLOATING BUTTON
+           ═══════════════════════════════════════ */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--blanc);
+            font-size: 1.8rem;
+            text-decoration: none;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+            z-index: 9999;
+            transition: var(--transition);
+            animation: whatsappPulse 2s ease infinite;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 30px rgba(37, 211, 102, 0.5);
+        }
+
+        .whatsapp-float-tooltip {
+            position: absolute;
+            right: 70px;
+            background: var(--blanc);
+            color: var(--gris-fonce);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            white-space: nowrap;
+            box-shadow: var(--shadow-md);
+            opacity: 0;
+            transform: translateX(10px);
+            transition: var(--transition);
+            pointer-events: none;
+        }
+
+        .whatsapp-float:hover .whatsapp-float-tooltip {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        @keyframes whatsappPulse {
+            0% { box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4); }
+            50% { box-shadow: 0 4px 30px rgba(37, 211, 102, 0.6), 0 0 0 10px rgba(37, 211, 102, 0.1); }
+            100% { box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4); }
+        }
+
+        /* ═══════════════════════════════════════
+           BACK TO TOP
+           ═══════════════════════════════════════ */
+        .back-to-top {
+            position: fixed;
+            bottom: 100px;
+            right: 34px;
+            width: 44px;
+            height: 44px;
+            background: var(--bleu-fes);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--blanc);
+            font-size: 1rem;
+            text-decoration: none;
+            box-shadow: var(--shadow-md);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: var(--transition);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .back-to-top:hover {
+            background: var(--bleu-fes-dark);
+            transform: translateY(-3px);
+        }
+
+        /* ═══════════════════════════════════════
+           SVG ICONS (inline)
+           ═══════════════════════════════════════ */
+        .icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ═══════════════════════════════════════
+           RESPONSIVE
+           ═══════════════════════════════════════ */
+        @media (max-width: 1200px) {
+            .gallery-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .mobile-menu {
+                display: flex;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .process-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .section {
+                padding: 70px 24px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .process-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero {
+                background-attachment: scroll;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .nav-container {
+                padding: 0 24px;
+            }
+
+            .contact-form-wrapper {
+                padding: 28px 20px;
+            }
+
+            .lightbox-nav {
+                width: 40px;
+                height: 40px;
+            }
+
+            .lightbox-prev {
+                left: 12px;
+            }
+
+            .lightbox-next {
+                right: 12px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .gallery-item {
+                aspect-ratio: 4/3;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .whatsapp-float {
+                width: 52px;
+                height: 52px;
+                bottom: 20px;
+                right: 20px;
+                font-size: 1.5rem;
+            }
+
+            .back-to-top {
+                bottom: 80px;
+                right: 24px;
+                width: 38px;
+                height: 38px;
+            }
+        }
+
+        /* ═══════════════════════════════════════
+           SPECIAL STYLES FOR COUNTERS
+           ═══════════════════════════════════════ */
+        .stats-bar {
+            background: var(--blanc);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+            margin-top: -60px;
+            position: relative;
+            z-index: 3;
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            text-align: center;
+        }
+
+        .stat-item {
+            position: relative;
+        }
+
+        .stat-item:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 10%;
+            height: 80%;
+            width: 1px;
+            background: var(--gris-clair);
+        }
+
+        .stat-number {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--bleu-fes);
+            line-height: 1;
+            margin-bottom: 6px;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--gris);
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 768px) {
+            .stats-bar {
+                margin-top: -40px;
+                padding: 30px 20px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 24px;
+            }
+
+            .stat-item:not(:last-child)::after {
+                display: none;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ═══════════════════════════════════════
+         LOADING SCREEN
+         ═══════════════════════════════════════ -->
+    <div class="loader" id="loader">
+        <div class="loader-pattern"></div>
+        <div class="loader-text">Abdali Fès</div>
+    </div>
+
+    <!-- ═══════════════════════════════════════
+         NAVIGATION
+         ═══════════════════════════════════════ -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#accueil" class="nav-logo">
+                <span class="nav-logo-main">Abdali Fès</span>
+                <span class="nav-logo-sub">Zellige Artisanal</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#apropos">À Propos</a></li>
+                <li><a href="#galerie">Galerie</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="https://wa.me/212684748429" target="_blank" class="nav-cta">Devis Gratuit</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#accueil">Accueil</a>
+        <a href="#apropos">À Propos</a>
+        <a href="#galerie">Galerie</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+        <a href="https://wa.me/212684748429" target="_blank">Devis Gratuit</a>
+    </div>
+
+    <!-- ═══════════════════════════════════════
+         HERO SECTION
+         ═══════════════════════════════════════ -->
+    <section class="hero" id="accueil">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-ornament">
+                <span class="hero-ornament-line"></span>
+                <span class="hero-ornament-diamond"></span>
+                <span class="hero-ornament-line"></span>
+            </div>
+            <p class="hero-subtitle-top">Artisanat Traditionnel de Fès</p>
+            <h1>L'Art du Zellige Marocain<br>Authentique de Fès</h1>
+            <p class="hero-arabic">فن الزليج المغربي الأصيل من فاس</p>
+            <p>Chaque pièce est taillée à la main avec une précision héritée de siècles de savoir-faire. Le zellige de Fès incarne l'excellence de l'artisanat marocain, alliant tradition ancestrale et beauté intemporelle.</p>
+            <div class="hero-buttons">
+                <a href="https://wa.me/212684748429" target="_blank" class="btn-primary">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                    Demander un Devis
+                </a>
+                <a href="#galerie" class="btn-secondary">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                    Voir la Galerie
+                </a>
+            </div>
+        </div>
+        <div class="hero-scroll">
+            <span>Défiler</span>
+            <div class="hero-scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+         STATS BAR
+         ═══════════════════════════════════════ -->
+    <div class="stats-bar reveal" style="margin-left: auto; margin-right: auto; padding-left: 40px; padding-right: 40px;">
+        <div style="max-width: 1000px; margin: 0 auto;">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number" data-count="30">0</div>
+                    <div class="stat-label">Années d'Expérience</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-count="500">0</div>
+                    <div class="stat-label">Projets Réalisés</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-count="100">0</div>
+                    <div class="stat-label">Motifs Disponibles</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-count="15">0</div>
+                    <div class="stat-label">Pays Livrés</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════
+         ABOUT SECTION
+         ═══════════════════════════════════════ -->
+    <section class="section about" id="apropos">
+        <div class="section-container">
+            <div class="section-header reveal">
+                <span class="section-tag">Notre Histoire</span>
+                <h2 class="section-title">Un Savoir-Faire Ancestral</h2>
+                <p class="section-title-ar">حرفة أصيلة متوارثة عبر الأجيال</p>
+                <div class="section-ornament">
+                    <span class="section-ornament-line"></span>
+                    <span class="section-ornament-diamond"></span>
+                    <span class="section-ornament-line"></span>
+                </div>
+                <p class="section-desc">Depuis des générations, notre atelier perpétue l'art millénaire du zellige dans la médina de Fès, berceau de cette tradition unique au monde.</p>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-image-wrapper reveal-left">
+                    <img src="https://i.postimg.cc/pp4JxMbT/Whats-App-Image-2026-02-14-at-22-35-19.jpg" alt="Artisan zellige Fès - travail fait main" class="about-image-main" loading="lazy">
+                    <div class="about-badge">
+                        <div class="about-badge-number">100%</div>
+                        <div class="about-badge-text">Fait Main</div>
+                    </div>
+                </div>
+                <div class="about-content reveal-right">
+                    <h3>La Précision au Service de la Beauté</h3>
+                    <p>Le zellige est bien plus qu'un simple revêtement : c'est un art vivant, transmis de maître à apprenti dans les ruelles étroites de la médina de Fès. Chaque tesselle est façonnée, émaillée et découpée à la main avec des outils traditionnels, selon des techniques qui n'ont pas changé depuis le Xe siècle.</p>
+                    <p>Chez <strong>Abdali Fès</strong>, nous perpétuons cet héritage avec fierté. Nos maîtres artisans (<em>maâlems</em>) sélectionnent les meilleures argiles, préparent des émaux naturels aux couleurs vibrantes – le bleu emblématique de Fès, le vert émeraude, le blanc pur, la terre cuite chaleureuse – et taillent chaque pièce avec une précision millimétrique.</p>
+                    <p>Le résultat : des mosaïques géométriques d'une beauté saisissante, où chaque motif raconte une histoire et chaque couleur chante l'âme du Maroc.</p>
+
+                    <div class="about-features">
+                        <div class="about-feature">
+                            <div class="about-feature-icon">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"></path><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path><path d="M2 2l7.586 7.586"></path><circle cx="11" cy="11" r="2"></circle></svg>
+                            </div>
+                            <div>
+                                <h4>Découpe Artisanale</h4>
+                                <p>Chaque pièce taillée à la main au marteau</p>
+                            </div>
+                        </div>
+                        <div class="about-feature">
+                            <div class="about-feature-icon">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
+                            </div>
+                            <div>
+                                <h4>Émaux Naturels</h4>
+                                <p>Couleurs authentiques et durables</p>
+                            </div>
+                        </div>
+                        <div class="about-feature">
+                            <div class="about-feature-icon">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                            </div>
+                            <div>
+                                <h4>Tradition Familiale</h4>
+                                <p>Savoir-faire transmis depuis des générations</p>
+                            </div>
+                        </div>
+                        <div class="about-feature">
+                            <div class="about-feature-icon">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20"></path><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                            </div>
+                            <div>
+                                <h4>Export International</h4>
+                                <p>Livraison dans le monde entier</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+         GALLERY SECTION
+         ═══════════════════════════════════════ -->
+    <section class="section gallery" id="galerie">
+        <div class="section-container">
+            <div class="section-header reveal">
+                <span class="section-tag">Nos Réalisations</span>
+                <h2 class="section-title">Galerie de Nos Œuvres</h2>
+                <p class="section-title-ar">معرض أعمالنا</p>
+                <div class="section-ornament">
+                    <span class="section-ornament-line"></span>
+                    <span class="section-ornament-diamond"></span>
+                    <span class="section-ornament-line"></span>
+                </div>
+                <p class="section-desc">Découvrez la beauté et la diversité de nos créations en zellige traditionnel, chaque pièce témoignant d'un savoir-faire unique.</p>
+            </div>
+
+            <div class="gallery-grid reveal" id="galleryGrid">
+                <!-- Images will be populated by JS -->
+            </div>
+
+            <div class="gallery-load-more" id="galleryLoadMore" style="display: none;">
+                <button class="btn-load-more" id="loadMoreBtn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    Voir Plus
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+         SERVICES SECTION
+         ═══════════════════════════════════════ -->
+    <section class="section services" id="services">
+        <div class="section-container">
+            <div class="section-header reveal">
+                <span class="section-tag">Ce Que Nous Offrons</span>
+                <h2 class="section-title">Nos Services</h2>
+                <p class="section-title-ar">خدماتنا</p>
+                <div class="section-ornament">
+                    <span class="section-ornament-line"></span>
+                    <span class="section-ornament-diamond"></span>
+                    <span class="section-ornament-line"></span>
+                </div>
+                <p class="section-desc">De la conception à la pose, nous vous accompagnons dans chaque étape de votre projet de zellige.</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card reveal">
+                    <div class="service-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                    </div>
+                    <h3>Zellige Mural</h3>
+                    <p>Habillage mural en zellige traditionnel pour salons, hammams, cuisines et espaces de réception. Des motifs géométriques hypnotisants qui transforment vos murs en œuvres d'art.</p>
+                </div>
+
+                <div class="service-card reveal" style="transition-delay: 0.1s;">
+                    <div class="service-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>
+                    </div>
+                    <h3>Zellige pour Fontaines</h3>
+                    <p>Création et décoration de fontaines traditionnelles marocaines. Chaque fontaine est un chef-d'œuvre unique, ornée de mosaïques aux couleurs vibrantes et aux motifs raffinés.</p>
+                </div>
+
+                <div class="service-card reveal" style="transition-delay: 0.2s;">
+                    <div class="service-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                    </div>
+                    <h3>Zellige pour Sols</h3>
+                    <p>Revêtement de sols en zellige pour une touche authentique et élégante. Résistant et durable, le zellige au sol apporte caractère et noblesse à tout espace.</p>
+                </div>
+
+                <div class="service-card reveal" style="transition-delay: 0.3s;">
+                    <div class="service-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 19l7-7 3 3-7 7-3-3z"></path><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path><path d="M2 2l7.586 7.586"></path><circle cx="11" cy="11" r="2"></circle></svg>
+                    </div>
+                    <h3>Décoration Personnalisée</h3>
+                    <p>Création de motifs sur mesure selon vos envies. Tables, cadres, panneaux décoratifs – nous adaptons l'art du zellige à toutes vos idées créatives.</p>
+                </div>
+
+                <div class="service-card reveal" style="transition-delay: 0.4s;">
+                    <div class="service-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                    </div>
+                    <h3>Projets Sur Mesure</h3>
+                    <p>Accompagnement complet pour vos projets architecturaux : hôtels, riads, villas, mosquées, restaurants. Du conseil à la réalisation, nous donnons vie à vos visions.</p>
+                </div>
+
+                <div class="service-card reveal" style="transition-delay: 0.5s;">
+                    <div class="service-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20"></path><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                    </div>
+                    <h3>Export International</h3>
+                    <p>Livraison et expédition de zellige dans le monde entier. Emballage soigné, logistique maîtrisée et qualité garantie jusqu'à votre destination.</p>
+                </div>
+            </div>
+
+            <div class="services-cta reveal">
+                <a href="https://wa.me/212684748429" target="_blank" class="btn-primary">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                    Demander un Devis Gratuit
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+         PROCESS SECTION
+         ═══════════════════════════════════════ -->
+    <section class="section process">
+        <div class="section-container">
+            <div class="section-header reveal">
+                <span class="section-tag" style="color: var(--or);">Notre Processus</span>
+                <h2 class="section-title">De l'Argile à l'Œuvre d'Art</h2>
+                <p class="section-title-ar">من الطين إلى التحفة الفنية</p>
+                <div class="section-ornament">
+                    <span class="section-ornament-line"></span>
+                    <span class="section-ornament-diamond"></span>
+                    <span class="section-ornament-line"></span>
+                </div>
+                <p class="section-desc">Chaque pièce de zellige traverse un processus minutieux, entièrement artisanal, qui garantit qualité et authenticité.</p>
+            </div>
+
+            <div class="process-grid">
+                <div class="process-step reveal">
+                    <div class="process-number">01</div>
+                    <div class="process-step-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>
+                    </div>
+                    <h4>Préparation de l'Argile</h4>
+                    <p>L'argile naturelle est soigneusement sélectionnée, pétrie et façonnée en carreaux bruts qui sécheront naturellement au soleil.</p>
+                </div>
+                <div class="process-step reveal" style="transition-delay: 0.15s;">
+                    <div class="process-number">02</div>
+                    <div class="process-step-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                    </div>
+                    <h4>Émaillage & Cuisson</h4>
+                    <p>Les carreaux sont recouverts d'émaux naturels colorés, puis cuits dans un four traditionnel à haute température.</p>
+                </div>
+                <div class="process-step reveal" style="transition-delay: 0.3s;">
+                    <div class="process-number">03</div>
+                    <div class="process-step-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 19l7-7 3 3-7 7-3-3z"></path><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path></svg>
+                    </div>
+                    <h4>Découpe à la Main</h4>
+                    <p>Le maâlem découpe chaque tesselle au marteau et au burin avec une précision extraordinaire, créant les formes géométriques du motif.</p>
+                </div>
+                <div class="process-step reveal" style="transition-delay: 0.45s;">
+                    <div class="process-number">04</div>
+                    <div class="process-step-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                    </div>
+                    <h4>Assemblage Final</h4>
+                    <p>Les pièces sont assemblées face contre terre pour former le motif complet, puis scellées avec un mortier traditionnel.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+         CONTACT SECTION
+         ═══════════════════════════════════════ -->
+    <section class="section contact" id="contact">
+        <div class="section-container">
+            <div class="section-header reveal">
+                <span class="section-tag">Contactez-Nous</span>
+                <h2 class="section-title">Parlons de Votre Projet</h2>
+                <p class="section-title-ar">تواصل معنا</p>
+                <div class="section-ornament">
+                    <span class="section-ornament-line"></span>
+                    <span class="section-ornament-diamond"></span>
+                    <span class="section-ornament-line"></span>
+                </div>
+                <p class="section-desc">Que vous soyez au Maroc ou à l'international, notre équipe est à votre écoute pour donner vie à vos projets en zellige.</p>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-info reveal-left">
+                    <h3>Abdali Fès</h3>
+                    <p>N'hésitez pas à nous contacter pour toute demande d'information, devis personnalisé ou conseil sur votre projet de zellige. Nous vous répondrons dans les plus brefs délais.</p>
+
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-item-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                            </div>
+                            <div class="contact-item-content">
+                                <h4>Téléphone & WhatsApp</h4>
+                                <a href="tel:+212684748429">+212 684-748429</a>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-item-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                            </div>
+                            <div class="contact-item-content">
+                                <h4>Email</h4>
+                                <a href="mailto:abdalif643@gmail.com">abdalif643@gmail.com</a>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-item-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                            </div>
+                            <div class="contact-item-content">
+                                <h4>Adresse</h4>
+                                <p>Médina de Fès, Maroc</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-item-icon" style="background: linear-gradient(135deg, #25D366, #128C7E);">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                            </div>
+                            <div class="contact-item-content">
+                                <h4>WhatsApp Direct</h4>
+                                <a href="https://wa.me/212684748429" target="_blank" style="color: #25D366; font-weight: 600;">Envoyer un message →</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form-wrapper reveal-right">
+                    <h3>Demande de Devis</h3>
+                    <form id="contactForm" action="https://wa.me/212684748429" method="get">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Nom Complet</label>
+                                <input type="text" id="name" name="name" placeholder="Votre nom" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" name="email" placeholder="votre@email.com" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="phone">Téléphone</label>
+                                <input type="tel" id="phone" name="phone" placeholder="+212 ...">
+                            </div>
+                            <div class="form-group">
+                                <label for="service">Service</label>
+                                <select id="service" name="service">
+                                    <option value="">Choisir un service</option>
+                                    <option value="zellige-mural">Zellige Mural</option>
+                                    <option value="zellige-fontaine">Zellige pour Fontaines</option>
+                                    <option value="zellige-sol">Zellige pour Sols</option>
+                                    <option value="decoration">Décoration Personnalisée</option>
+                                    <option value="sur-mesure">Projet Sur Mesure</option>
+                                    <option value="export">Export International</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" placeholder="Décrivez votre projet..."></textarea>
+                        </div>
+                        <button type="submit" class="btn-submit">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                            Envoyer via WhatsApp
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+         FOOTER
+         ═══════════════════════════════════════ -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>Abdali Fès</h3>
+                <span class="footer-brand-sub">Zellige Marocain Artisanal</span>
+                <p>Héritier d'une tradition millénaire, notre atelier dans la médina de Fès perpétue l'art du zellige avec passion, précision et authenticité. Chaque pièce est une promesse de beauté intemporelle.</p>
+            </div>
+            <div>
+                <h4>Navigation</h4>
+                <ul class="footer-links">
+                    <li><a href="#accueil">Accueil</a></li>
+                    <li><a href="#apropos">À Propos</a></li>
+                    <li><a href="#galerie">Galerie</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Services</h4>
+                <ul class="footer-links">
+                    <li><a href="#services">Zellige Mural</a></li>
+                    <li><a href="#services">Zellige Fontaines</a></li>
+                    <li><a href="#services">Zellige Sols</a></li>
+                    <li><a href="#services">Décoration</a></li>
+                    <li><a href="#services">Sur Mesure</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contact</h4>
+                <div class="footer-contact-item">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                    <a href="tel:+212684748429">+212 684-748429</a>
+                </div>
+                <div class="footer-contact-item">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                    <a href="mailto:abdalif643@gmail.com">abdalif643@gmail.com</a>
+                </div>
+                <div class="footer-contact-item">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                    <span>Médina de Fès, Maroc</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2025 Abdali Fès – Zellige Marocain Artisanal. Tous droits réservés.</p>
+            <div class="footer-social">
+                <a href="https://wa.me/212684748429" target="_blank" title="WhatsApp" aria-label="WhatsApp">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                </a>
+                <a href="mailto:abdalif643@gmail.com" title="Email" aria-label="Email">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                </a>
+                <a href="tel:+212684748429" title="Téléphone" aria-label="Téléphone">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ═══════════════════════════════════════
+         LIGHTBOX
+         ═══════════════════════════════════════ -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" id="lightboxClose" aria-label="Fermer">✕</button>
+        <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Précédent">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <div class="lightbox-content">
+            <img src="" alt="Zellige Abdali Fès" id="lightboxImg">
+        </div>
+        <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Suivant">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+        <div class="lightbox-counter" id="lightboxCounter"></div>
+    </div>
+
+    <!-- ═══════════════════════════════════════
+         WHATSAPP FLOATING BUTTON
+         ═══════════════════════════════════════ -->
+    <a href="https://wa.me/212684748429" target="_blank" class="whatsapp-float" aria-label="Contacter via WhatsApp">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        <span class="whatsapp-float-tooltip">Contactez-nous sur WhatsApp</span>
+    </a>
+
+    <!-- ═══════════════════════════════════════
+         BACK TO TOP
+         ═══════════════════════════════════════ -->
+    <a href="#accueil" class="back-to-top" id="backToTop" aria-label="Retour en haut">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"></polyline></svg>
+    </a>
+
+    <!-- ═══════════════════════════════════════
+         JAVASCRIPT
+         ═══════════════════════════════════════ -->
+    <script>
+        // ═══════════════════════════════════════
+        // GALLERY DATA
+        // ═══════════════════════════════════════
+        const galleryImages = [
+            'https://i.postimg.cc/fJpfZQn0/Whats-App-Image-2026-02-14-at-22-35-17.jpg',
+            'https://i.postimg.cc/pp4JxMbT/Whats-App-Image-2026-02-14-at-22-35-19.jpg',
+            'https://i.postimg.cc/pp4JxMbm/Whats-App-Image-2026-02-14-at-22-35-23.jpg',
+            'https://i.postimg.cc/qzSx0HVg/Whats-App-Image-2026-02-14-at-22-35-27.jpg',
+            'https://i.postimg.cc/QHwJsZG7/Whats-App-Image-2026-02-14-at-22-35-32.jpg',
+            'https://i.postimg.cc/RNyL9x5f/Whats-App-Image-2026-02-14-at-22-35-33.jpg',
+            'https://i.postimg.cc/v4nLZ2bm/Whats-App-Image-2026-02-14-at-22-35-37.jpg',
+            'https://i.postimg.cc/LJPB8Q2X/Whats-App-Image-2026-02-14-at-22-35-38.jpg',
+            'https://i.postimg.cc/5Xzq2KbX/Whats-App-Image-2026-02-14-at-22-35-52.jpg',
+            'https://i.postimg.cc/3kGCxfYy/Whats-App-Image-2026-02-14-at-22-35-54.jpg',
+            'https://i.postimg.cc/18Fc37sV/Whats-App-Image-2026-02-14-at-22-35-56.jpg',
+            'https://i.postimg.cc/5Xzq2KbY/Whats-App-Image-2026-02-14-at-22-35-56-(1).jpg',
+            'https://i.postimg.cc/VJtBkZmC/Whats-App-Image-2026-02-14-at-22-35-57.jpg',
+            'https://i.postimg.cc/3kGCxfYG/Whats-App-Image-2026-02-14-at-22-35-58.jpg',
+            'https://i.postimg.cc/ts6t4vpP/Whats-App-Image-2026-02-14-at-22-36-00.jpg',
+            'https://i.postimg.cc/Xr5cY149/Whats-App-Image-2026-02-14-at-22-36-02.jpg',
+            'https://i.postimg.cc/qNKXvD4c/Whats-App-Image-2026-02-14-at-22-36-03.jpg',
+            'https://i.postimg.cc/21WFS9r4/Whats-App-Image-2026-02-14-at-22-36-03-(1).jpg',
+            'https://i.postimg.cc/G4DJmgdx/Whats-App-Image-2026-02-14-at-22-36-07.jpg',
+            'https://i.postimg.cc/Sn97x1k7/Whats-App-Image-2026-02-14-at-22-36-10.jpg',
+            'https://i.postimg.cc/CR8HxrS4/Whats-App-Image-2026-02-14-at-22-36-11.jpg',
+            'https://i.postimg.cc/HrM4kvd2/Whats-App-Image-2026-02-14-at-22-36-18.jpg',
+            'https://i.postimg.cc/PCDz5VT6/Whats-App-Image-2026-02-14-at-22-36-19.jpg',
+            'https://i.postimg.cc/gxhq2tms/Whats-App-Image-2026-02-14-at-22-36-19-(1).jpg',
+            'https://i.postimg.cc/DSGdwpn5/Whats-App-Image-2026-02-14-at-22-36-19-(2).jpg',
+            'https://i.postimg.cc/TKbq3Nft/Whats-App-Image-2026-02-14-at-22-36-19-(3).jpg',
+            'https://i.postimg.cc/Z9hPBP5x/Whats-App-Image-2026-02-14-at-22-36-20.jpg',
+            'https://i.postimg.cc/sMW9gHsN/Whats-App-Image-2026-02-14-at-22-36-20-(1).jpg',
+            'https://i.postimg.cc/TKbq3Nfs/Whats-App-Image-2026-02-14-at-22-36-20-(2).jpg',
+            'https://i.postimg.cc/yJzhgh8X/Whats-App-Image-2026-02-14-at-22-36-20-(3).jpg',
+            'https://i.postimg.cc/WDPmFm1S/Whats-App-Image-2026-02-14-at-22-36-21.jpg',
+            'https://i.postimg.cc/p9tQhQLB/Whats-App-Image-2026-02-14-at-22-36-21-(1).jpg',
+            'https://i.postimg.cc/cKN7g7Lm/Whats-App-Image-2026-02-14-at-22-36-21-(2).jpg',
+            'https://i.postimg.cc/mcG3z3gj/Whats-App-Image-2026-02-14-at-22-36-21-(3).jpg',
+            'https://i.postimg.cc/FfQbdbHB/Whats-App-Image-2026-02-14-at-22-36-22.jpg',
+            'https://i.postimg.cc/Y4wNGNCd/Whats-App-Image-2026-02-14-at-22-36-22-(1).jpg',
+            'https://i.postimg.cc/Z9hPBP52/Whats-App-Image-2026-02-18-at-01-01-47.jpg',
+            'https://i.postimg.cc/5HM5Y52k/Whats-App-Image-2026-02-18-at-01-01-47-(1).jpg'
+        ];
+
+        // ═══════════════════════════════════════
+        // LOADER
+        // ═══════════════════════════════════════
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hidden');
+            }, 1500);
+        });
+
+        // ═══════════════════════════════════════
+        // NAVBAR SCROLL
+        // ═══════════════════════════════════════
+        const navbar = document.getElementById('navbar');
+        const backToTop = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 80) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+
+            if (window.scrollY > 600) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+
+        // ═══════════════════════════════════════
+        // MOBILE MENU
+        // ═══════════════════════════════════════
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+            document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+        });
+
+        // Close mobile menu on link click
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        });
+
+        // ═══════════════════════════════════════
+        // GALLERY INITIALIZATION
+        // ═══════════════════════════════════════
+        const galleryGrid = document.getElementById('galleryGrid');
+        const loadMoreBtn = document.getElementById('loadMoreBtn');
+        const galleryLoadMore = document.getElementById('galleryLoadMore');
+        let visibleCount = 12;
+        const ITEMS_PER_LOAD = 12;
+
+        function renderGallery() {
+            galleryGrid.innerHTML = '';
+            const imagesToShow = galleryImages.slice(0, visibleCount);
+
+            imagesToShow.forEach((src, index) => {
+                const item = document.createElement('div');
+                item.className = 'gallery-item';
+                item.setAttribute('data-index', index);
+                item.innerHTML = `
+                    <img src="${src}" alt="Zellige artisanal Fès – Réalisation ${index + 1}" loading="lazy">
+                    <div class="gallery-item-overlay">
+                        <span>Voir</span>
+                    </div>
+                    <div class="gallery-item-zoom">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                    </div>
+                `;
+                item.addEventListener('click', () => openLightbox(index));
+                galleryGrid.appendChild(item);
+            });
+
+            // Show/hide load more button
+            if (visibleCount < galleryImages.length) {
+                galleryLoadMore.style.display = 'block';
+            } else {
+                galleryLoadMore.style.display = 'none';
+            }
+        }
+
+        loadMoreBtn.addEventListener('click', () => {
+            visibleCount = Math.min(visibleCount + ITEMS_PER_LOAD, galleryImages.length);
+            renderGallery();
+        });
+
+        renderGallery();
+
+        // ═══════════════════════════════════════
+        // LIGHTBOX
+        // ═══════════════════════════════════════
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const lightboxClose = document.getElementById('lightboxClose');
+        const lightboxPrev = document.getElementById('lightboxPrev');
+        const lightboxNext = document.getElementById('lightboxNext');
+        const lightboxCounter = document.getElementById('lightboxCounter');
+        let currentIndex = 0;
+
+        function openLightbox(index) {
+            currentIndex = index;
+            updateLightbox();
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function updateLightbox() {
+            lightboxImg.src = galleryImages[currentIndex];
+            lightboxCounter.textContent = `${currentIndex + 1} / ${galleryImages.length}`;
+        }
+
+        function nextImage() {
+            currentIndex = (currentIndex + 1) % galleryImages.length;
+            updateLightbox();
+        }
+
+        function prevImage() {
+            currentIndex = (currentIndex - 1 + galleryImages.length) % galleryImages.length;
+            updateLightbox();
+        }
+
+        lightboxClose.addEventListener('click', closeLightbox);
+        lightboxNext.addEventListener('click', nextImage);
+        lightboxPrev.addEventListener('click', prevImage);
+
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) closeLightbox();
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (!lightbox.classList.contains('active')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowRight') nextImage();
+            if (e.key === 'ArrowLeft') prevImage();
+        });
+
+        // Touch/Swipe support
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        lightbox.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        lightbox.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            const diff = touchStartX - touchEndX;
+            if (Math.abs(diff) > 50) {
+                if (diff > 0) nextImage();
+                else prevImage();
+            }
+        }, { passive: true });
+
+        // ═══════════════════════════════════════
+        // SCROLL REVEAL ANIMATIONS
+        // ═══════════════════════════════════════
+        const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, {
+            threshold: 0.15,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // ═══════════════════════════════════════
+        // COUNTER ANIMATION
+        // ═══════════════════════════════════════
+        const counters = document.querySelectorAll('.stat-number');
+        let countersAnimated = false;
+
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !countersAnimated) {
+                    countersAnimated = true;
+                    counters.forEach(counter => {
+                        const target = parseInt(counter.getAttribute('data-count'));
+                        const duration = 2000;
+                        const increment = target / (duration / 16);
+                        let current = 0;
+
+                        const updateCounter = () => {
+                            current += increment;
+                            if (current < target) {
+                                counter.textContent = Math.ceil(current) + '+';
+                                requestAnimationFrame(updateCounter);
+                            } else {
+                                counter.textContent = target + '+';
+                            }
+                        };
+                        updateCounter();
+                    });
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const statsBar = document.querySelector('.stats-bar');
+        if (statsBar) counterObserver.observe(statsBar);
+
+        // ═══════════════════════════════════════
+        // SMOOTH SCROLL FOR NAV LINKS
+        // ═══════════════════════════════════════
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                const target = document.querySelector(targetId);
+                if (target) {
+                    e.preventDefault();
+                    const offsetTop = target.getBoundingClientRect().top + window.pageYOffset - 80;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // ═══════════════════════════════════════
+        // CONTACT FORM → WHATSAPP
+        // ═══════════════════════════════════════
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const service = document.getElementById('service').value;
+            const message = document.getElementById('message').value;
+
+            let text = `🏛️ *Demande de Devis – Abdali Fès*\n\n`;
+            text += `👤 *Nom:* ${name}\n`;
+            text += `📧 *Email:* ${email}\n`;
+            if (phone) text += `📱 *Tél:* ${phone}\n`;
+            if (service) text += `🔧 *Service:* ${service}\n`;
+            if (message) text += `\n💬 *Message:*\n${message}`;
+
+            const whatsappUrl = `https://wa.me/212684748429?text=${encodeURIComponent(text)}`;
+            window.open(whatsappUrl, '_blank');
+        });
+
+        // ═══════════════════════════════════════
+        // ACTIVE NAV LINK ON SCROLL
+        // ═══════════════════════════════════════
+        const sections = document.querySelectorAll('section[id]');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 120;
+                if (window.scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            document.querySelectorAll('.nav-links a:not(.nav-cta)').forEach(link => {
+                link.style.color = '';
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.style.color = 'var(--or)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
